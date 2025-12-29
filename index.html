@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Golden Whisk | 100% Pure Veg Premium Bakery</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-cream: #FFFDF5;
+            --soft-pink: #FCE4EC;
+            --accent-gold: #D4AF37;
+            --deep-brown: #4E342E;
+            --text-muted: #6D4C41;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-cream);
+            color: var(--deep-brown);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: var(--primary-cream);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Navbar Customization */
+        .navbar {
+            background: rgba(255, 253, 245, 0.95);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: var(--deep-brown) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--deep-brown) !important;
+            margin: 0 10px;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .btn-custom {
+            padding: 12px 35px;
+            border-radius: 50px;
+            transition: var(--transition);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: white;
+            border: none;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--deep-brown);
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        .btn-outline-light:hover {
+            background-color: white;
+            color: var(--deep-brown);
+        }
+
+        /* Cards & Sections */
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2::after {
+            content: '✿';
+            display: block;
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--soft-pink);
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        /* Menu Section */
+        .menu-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+
+        .menu-card:hover {
+            transform: scale(1.02);
+        }
+
+        .menu-img-wrapper {
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-card:hover .menu-img {
+            transform: scale(1.1);
+        }
+
+        .menu-content {
+            padding: 25px;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(78, 52, 46, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Contact Section */
+        .contact-info-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            height: 100%;
+        }
+
+        .form-control {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--soft-pink);
+            background-color: var(--primary-cream);
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+            border-color: var(--accent-gold);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--deep-brown);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Scroll to Top */
+        #scrollTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gold);
+            color: white;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .section-padding { padding: 60px 0; }
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner-border text-warning" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+
+    <div id="scrollTop"><i class="fas fa-chevron-up"></i></div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">THE GOLDEN WHISK</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#special-cakes">Custom Cakes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1 class="hero-title" id="heroTitle">Pure Elegance in Every Bite</h1>
+            <p class="hero-subtitle" id="heroSub">100% PURE VEG PREMIUM BAKERY</p>
+            <div id="heroBtns" style="opacity: 0;">
+                <a href="https://wa.me/919876543210" class="btn btn-custom btn-gold me-3"><i class="fab fa-whatsapp me-2"></i>Order on WhatsApp</a>
+                <a href="#menu" class="btn btn-custom btn-outline-light">View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Our Craftsmanship</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3 reveal">
+                    <div class="feature-card">
+                        <i class="fas fa-leaf feature-icon"></i>
+                        <h4>100% Pure Veg</h4>
+                        <p>Strictly eggless and vegetarian, maintaining the highest sanctity of food.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 reveal">
+                    <div class="feature-card">
+                        <i class="fas fa-fire-alt feature-icon"></i>
+                        <h4>Freshly Baked</h4>
+                        <p>Baked in small batches daily to ensure warmth and peak freshness.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 reveal">
+                    <div class="feature-card">
+                        <i class="fas fa-birthday-cake feature-icon"></i>
+                        <h4>Custom Cakes</h4>
+                        <p>Your imagination, our creation. Bespoke designs for your special days.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 reveal">
+                    <div class="feature-card">
+                        <i class="fas fa-gem feature-icon"></i>
+                        <h4>Premium Only</h4>
+                        <p>Finest Belgian chocolate, real butter, and hand-picked fruits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section-padding" style="background-color: #fcf8f2;">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Signature Collection</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-4 reveal">
+                    <div class="menu-card">
+                        <div class="menu-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="menu-img" alt="Cake">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Belgium Truffle</h3>
+                            <p>Rich, dark chocolate ganache layered between moist cocoa sponges.</p>
+                            <span class="text-gold fw-bold">From ₹850</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="menu-card">
+                        <div class="menu-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="menu-img" alt="Pastry">
+                        </div>
+                        <div class="menu-content">
+                            <h3>French Pastries</h3>
+                            <p>Delicate flaky layers filled with artisanal cream and berry compote.</p>
+                            <span class="text-gold fw-bold">From ₹120</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="menu-card">
+                        <div class="menu-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="menu-img" alt="Cookies">
+                        </div>
+                        <div class="menu-content">
+                            <h3>Gourmet Cookies</h3>
+                            <p>Hand-crafted butter cookies with sea salt and chocolate chunks.</p>
+                            <span class="text-gold fw-bold">From ₹350</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="special-cakes" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 reveal">
+                    <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-4 shadow" alt="Custom Cake">
+                </div>
+                <div class="col-lg-6 ps-lg-5 reveal">
+                    <div class="section-title text-start mb-4">
+                        <h2 class="mb-3">Celebration Masterpieces</h2>
+                    </div>
+                    <p class="lead">From elegant Wedding tiers to whimsical Birthday themes, we bring your vision to life with 100% vegetarian ingredients.</p>
+                    <ul class="list-unstyled mt-4">
+                        <li class="mb-3"><i class="fas fa-check-circle text-gold me-2"></i> Tiered Wedding Cakes</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-gold me-2"></i> Anniversary Hearts</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-gold me-2"></i> Corporate Event Specials</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-gold me-2"></i> Custom Character Cakes</li>
+                    </ul>
+                    <a href="https://wa.me/919876543210" class="btn btn-custom btn-gold mt-3">Consult with Chef</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-padding bg-white">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Our Visual Diary</h2>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-4 reveal"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="G1"><div class="gallery-overlay"><i class="fas fa-search-plus text-white fa-2x"></i></div></div></div>
+                <div class="col-md-4 reveal"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="G2"><div class="gallery-overlay"><i class="fas fa-search-plus text-white fa-2x"></i></div></div></div>
+                <div class="col-md-4 reveal"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="G3"><div class="gallery-overlay"><i class="fas fa-search-plus text-white fa-2x"></i></div></div></div>
+                <div class="col-md-6 reveal"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80" class="img-fluid" alt="G4"><div class="gallery-overlay"><i class="fas fa-search-plus text-white fa-2x"></i></div></div></div>
+                <div class="col-md-6 reveal"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1464347744102-11db6282f854?auto=format&fit=crop&w=800&q=80" class="img-fluid" alt="G5"><div class="gallery-overlay"><i class="fas fa-search-plus text-white fa-2x"></i></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background-color: var(--soft-pink);">
+        <div class="container text-center">
+            <div class="section-title reveal">
+                <h2>What Our Patrons Say</h2>
+            </div>
+            <div id="testimonialCarousel" class="carousel slide reveal" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="p-5">
+                            <div class="mb-3 text-warning">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <h4 class="fst-italic">"The best eggless cakes I've ever had in Delhi. The Belgian Truffle is divine!"</h4>
+                            <p class="mt-4 fw-bold">- Aditi Sharma</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="p-5">
+                            <div class="mb-3 text-warning">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <h4 class="fst-italic">"Ordered a custom wedding cake and it was exactly like the photo I shared. Highly recommend!"</h4>
+                            <p class="mt-4 fw-bold">- Rahul Verma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Visit Our Studio</h2>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-5 reveal">
+                    <div class="contact-info-box">
+                        <div class="d-flex mb-4">
+                            <i class="fas fa-map-marker-alt fs-4 text-gold me-3"></i>
+                            <div>
+                                <h5>Address</h5>
+                                <p>102, Gold Arcade, MG Road, New Delhi, India - 110001</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-4">
+                            <i class="fas fa-phone-alt fs-4 text-gold me-3"></i>
+                            <div>
+                                <h5>Call Us</h5>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-4">
+                            <i class="fas fa-envelope fs-4 text-gold me-3"></i>
+                            <div>
+                                <h5>Email</h5>
+                                <p>hello@goldenwhisk.in</p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.90065248586!2d77.20658517550085!3d28.63273477566446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd3693f45c85%3A0xc68e3128965853a0!2sConnaught%20Place%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1700000000000" width="100%" height="200" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 reveal">
+                    <form class="contact-info-box p-4">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" placeholder="John Doe">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Mobile Number</label>
+                                <input type="text" class="form-control" placeholder="+91 XXXX">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Requirement (Cake Type)</label>
+                            <select class="form-select form-control">
+                                <option>Birthday Cake</option>
+                                <option>Wedding Cake</option>
+                                <option>Pastry Order</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="4" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-custom btn-gold w-100">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h3 class="mb-3">THE GOLDEN WHISK</h3>
+                    <p>India's premium 100% pure veg bakery, crafting happiness since 2010. Excellence in taste, elegance in design.</p>
+                </div>
+                <div class="col-md-4 mb-4 text-center">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li><a href="#about" class="text-white text-decoration-none">Our Story</a></li>
+                        <li><a href="#menu" class="text-white text-decoration-none">Gourmet Menu</a></li>
+                        <li><a href="#contact" class="text-white text-decoration-none">Store Locator</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4 text-md-end">
+                    <h5>Follow the Aroma</h5>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 opacity-25">
+            <div class="text-center pt-3">
+                <p>&copy; 2026 The Golden Whisk. All Rights Reserved. | 100% Vegetarian</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Page Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.display = 'none';
+            
+            // Hero Animations
+            setTimeout(() => {
+                document.getElementById('heroTitle').style.opacity = '1';
+                document.getElementById('heroTitle').style.transform = 'translateY(0)';
+                document.getElementById('heroTitle').style.transition = 'all 0.8s ease-out';
+            }, 300);
+
+            setTimeout(() => {
+                document.getElementById('heroSub').style.opacity = '1';
+                document.getElementById('heroSub').style.transform = 'translateY(0)';
+                document.getElementById('heroSub').style.transition = 'all 0.8s ease-out';
+            }, 600);
+
+            setTimeout(() => {
+                document.getElementById('heroBtns').style.opacity = '1';
+                document.getElementById('heroBtns').style.transition = 'all 0.8s ease-out';
+            }, 900);
+        });
+
+        // Scroll Reveal Effect
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        // Scroll to Top
+        const scrollTop = document.getElementById('scrollTop');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+                scrollTop.style.display = "flex";
+            } else {
+                scrollTop.style.display = "none";
+            }
+        };
+        scrollTop.onclick = function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Smooth Scroll for Nav Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
